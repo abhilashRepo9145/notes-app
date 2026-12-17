@@ -34,6 +34,7 @@ import { NotesFacade } from '../store/notes.facade';
 export class NotesTableListComponent {
   notes = input<Note[]>([]);
   noteChanged = output<void>();
+  showImportantOnly = false;
 
   notesFacade = inject(NotesFacade);
   private dialog = inject(MatDialog);
@@ -105,6 +106,18 @@ export class NotesTableListComponent {
       this.dataSource.paginator.firstPage();
     }
   }
+  
+  toggleImportantFilter() {
+  this.showImportantOnly = !this.showImportantOnly;
+
+  this.dataSource.data = this.showImportantOnly
+    ? this.notes().filter(note => note.important)
+    : this.notes();
+
+  if (this.dataSource.paginator) {
+    this.dataSource.paginator.firstPage();
+  }
+}
 
   editCourse(note: Note) {
     const dialogConfig = defaultDialogConfig();
