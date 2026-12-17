@@ -1,3 +1,18 @@
+<div class="flex justify-end mb-3">
+  <button
+    mat-stroked-button
+    color="primary"
+    (click)="toggleImportantFilter()"
+    [attr.aria-pressed]="showImportantOnly">
+
+    @if (showImportantOnly) {
+      Show All Notes
+    } @else {
+      Show Important Notes
+    }
+
+  </button>
+</div>
 <mat-form-field class="w-full">
   <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder="Filter on Title">
 </mat-form-field>
